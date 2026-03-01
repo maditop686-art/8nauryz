@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>8 Наурыз құтты болсын!</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            width: 90%;
+            max-width: 550px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            animation: fadeIn 2s ease;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 36px;
+            animation: glow 2s infinite alternate;
+        }
+
+        h2 {
+            color: #ff4081;
+            margin-top: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .flowers {
+            font-size: 45px;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* Анимациялар */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #ff80ab;
+            }
+            to {
+                text-shadow: 0 0 20px #ff4081;
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Ұшып жүретін жүректер */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: hearts 6s linear infinite;
+        }
+
+        @keyframes hearts {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>8 Наурыз құтты болсын! 💐</h1>
+        <h2>9 «Ә» сынып қыздарына 💖</h2>
+
+        <div class="flowers">🌸🌷🌹🌼</div>
+
+        <p>
+            Қымбатты қыздар!  
+            Сіздерге зор денсаулық, шексіз бақыт,  
+            оқуда табыс және армандарыңыздың орындалуын тілейміз ✨
+        </p>
+
+        <p>
+            Әрдайым күлімдеп, әдемі, ақылды  
+            және өздеріңізге сенімді болып жүріңіздер 💕
+        </p>
+
+        <footer>
+            Көктем мерекесімен! 🌷
+        </footer>
+    </div>
+
+    <!-- Жүректер -->
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html>
